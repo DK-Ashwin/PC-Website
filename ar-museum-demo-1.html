@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Object Speaks — Folding Camera, c.1912</title>
+<script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#15120d;
+    --surface:#211c15;
+    --surface-2:#2a2319;
+    --paper:#eee6d6;
+    --paper-dim:#c9bfa9;
+    --brass:#c6952c;
+    --brass-bright:#e0af3f;
+    --rust:#7a3b24;
+    --sage:#5c6b5d;
+    --hair:rgba(238,230,214,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--paper);
+    font-family:'Source Serif 4', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+  }
+  a{color:var(--brass-bright);}
+  :focus-visible{outline:2px solid var(--brass-bright); outline-offset:3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8vh 6vw 6vh;
+    position:relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(198,149,44,0.10), transparent 60%),
+      var(--void);
+    border-bottom:1px solid var(--hair);
+  }
+  .hero-tag{margin-bottom:1.6rem;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:0.98;
+    max-width:14ch;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--brass-bright);
+  }
+  .hero-sub{
+    margin-top:1.4rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--paper-dim);
+    letter-spacing:0.03em;
+    max-width:46ch;
+  }
+  .hero-scroll{
+    position:absolute;
+    bottom:6vh;
+    left:6vw;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--paper-dim);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    letter-spacing:0.08em;
+  }
+  .hero-scroll::after{
+    content:'';
+    width:1px; height:32px;
+    background:linear-gradient(var(--brass), transparent);
+    animation:drip 2s ease-in-out infinite;
+  }
+  @keyframes drip{
+    0%,100%{opacity:0.3;}
+    50%{opacity:1;}
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{
+    padding:7rem 6vw;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .section-head{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0.6rem;
+    margin-bottom:3rem;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  /* ---------- PLACARD / SPEC ---------- */
+  .placard{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:4rem;
+    align-items:start;
+  }
+  .placard p{
+    font-size:1.08rem;
+    line-height:1.75;
+    color:var(--paper);
+    margin:0 0 1.2rem;
+  }
+  .spec-table{
+    border-top:1px solid var(--hair);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    gap:1rem;
+    padding:0.85rem 0;
+    border-bottom:1px solid var(--hair);
+    color:var(--paper-dim);
+  }
+  .spec-row span:last-child{
+    color:var(--paper);
+    text-align:right;
+  }
+
+  /* ---------- TIMELINE (genuinely sequential) ---------- */
+  .timeline{
+    display:flex;
+    flex-direction:column;
+  }
+  .tl-item{
+    display:grid;
+    grid-template-columns:110px 1px 1fr;
+    gap:0 2rem;
+    padding-bottom:3rem;
+    position:relative;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-year{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--brass);
+    font-size:0.95rem;
+    padding-top:0.1rem;
+  }
+  .tl-line{
+    background:var(--hair);
+    position:relative;
+  }
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:110px;
+    top:0.35rem;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--brass-bright);
+    transform:translateX(-4.5px);
+    box-shadow:0 0 0 4px var(--void);
+  }
+  .tl-item h3{font-size:1.15rem; margin-bottom:0.4rem; color:var(--paper);}
+  .tl-item p{margin:0; color:var(--paper-dim); font-size:0.98rem; line-height:1.65;}
+
+  /* ---------- AR LAUNCH ---------- */
+  .ar-panel{
+    background:var(--surface);
+    border:1px solid var(--hair);
+    border-radius:4px;
+    padding:0;
+    overflow:hidden;
+  }
+  .ar-panel-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:480px;
+  }
+  @media (max-width:820px){
+    .ar-panel-inner{grid-template-columns:1fr; min-height:auto;}
+    .placard{grid-template-columns:1fr;}
+    .tl-item{grid-template-columns:70px 1px 1fr;}
+    .tl-item::before{left:70px;}
+  }
+  model-viewer{
+    width:100%;
+    height:100%;
+    min-height:340px;
+    background:linear-gradient(180deg, var(--surface-2), var(--surface));
+    --poster-color:transparent;
+  }
+  .ar-copy{
+    padding:3rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:1.4rem;
+  }
+  .ar-copy p{margin:0; line-height:1.7; color:var(--paper-dim); font-size:0.98rem;}
+
+  /* Signature element: aperture-iris AR trigger */
+  .iris-btn{
+    --n:8;
+    width:88px; height:88px;
+    border-radius:50%;
+    position:relative;
+    background:none;
+    border:1px solid var(--brass);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    flex-shrink:0;
+  }
+  .iris-btn svg{width:100%; height:100%; display:block;}
+  .iris-blade{
+    fill:var(--brass);
+    transform-origin:44px 44px;
+    transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .iris-btn:hover .iris-blade, .iris-btn:focus-visible .iris-blade{
+    transform:scale(0.55) rotate(14deg);
+  }
+  .iris-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    margin-top:0.9rem;
+  }
+  .iris-row{display:flex; flex-direction:column; align-items:flex-start; gap:0;}
+  .ar-fallback{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--paper-dim);
+    border-left:2px solid var(--rust);
+    padding-left:0.9rem;
+    margin-top:0.4rem;
+  }
+
+  /* ---------- QR DEMO ---------- */
+  .qr-panel{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:3rem;
+    align-items:center;
+    background:var(--surface);
+    border:1px solid var(--hair);
+    border-radius:4px;
+    padding:3rem;
+  }
+  @media (max-width:700px){
+    .qr-panel{grid-template-columns:1fr; text-align:left;}
+  }
+  #qr-holder{
+    background:var(--paper);
+    padding:14px;
+    border-radius:3px;
+    line-height:0;
+    width:fit-content;
+  }
+  .qr-steps{
+    list-style:none;
+    margin:1.4rem 0 0;
+    padding:0;
+    counter-reset:step;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--paper-dim);
+  }
+  .qr-steps li{
+    counter-increment:step;
+    padding:0.55rem 0;
+    padding-left:2.2rem;
+    position:relative;
+    border-bottom:1px solid var(--hair);
+  }
+  .qr-steps li:last-child{border-bottom:none;}
+  .qr-steps li::before{
+    content:counter(step, decimal-leading-zero);
+    position:absolute;
+    left:0;
+    color:var(--brass);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:5rem 6vw 4rem;
+    border-top:1px solid var(--hair);
+    text-align:center;
+  }
+  footer h3{
+    font-size:1.6rem;
+    max-width:24ch;
+    margin:0 auto 1rem;
+  }
+  footer p{
+    color:var(--paper-dim);
+    font-size:0.95rem;
+    max-width:40ch;
+    margin:0 auto;
+    line-height:1.6;
+  }
+  .footer-mono{
+    margin-top:2.4rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    opacity:0.6;
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-tag eyebrow">Object 04 — Photography &amp; Optics Wing</div>
+    <h1>The folding camera<br><em>that made travel visible.</em></h1>
+    <div class="hero-sub">Bellows camera, plate format, c.1912 · Scan the marker below to bring it into the room in front of you.</div>
+    <div class="hero-scroll">SCROLL TO BEGIN</div>
+  </section>
+
+  <section id="object">
+    <div class="section-head">
+      <div class="eyebrow">The Object</div>
+      <h2>A box that folded itself away</h2>
+    </div>
+    <div class="placard">
+      <div>
+        <p>Before this camera, photography meant a tripod, a darkroom tent, and a great deal of patience. This folding bellows camera was built to collapse flat into a coat pocket — small enough to disappear until the moment it was needed.</p>
+        <p>Its leather bellows extend on brass rails to focus the lens, then fold shut like an accordion. That single mechanical idea — collapse, don't disassemble — is what let ordinary people start carrying a camera the way they carried a watch.</p>
+        <p>The example shown here is a demonstration model. In your own submission, this text and the 3D view are replaced with your object's real research and a scan or model of the object itself.</p>
+      </div>
+      <div class="spec-table">
+        <div class="spec-row"><span>Made</span><span>c. 1912</span></div>
+        <div class="spec-row"><span>Origin</span><span>Germany</span></div>
+        <div class="spec-row"><span>Format</span><span>Folding plate camera</span></div>
+        <div class="spec-row"><span>Materials</span><span>Brass, leather, mahogany</span></div>
+        <div class="spec-row"><span>Aperture range</span><span>f/6.8 – f/45</span></div>
+        <div class="spec-row"><span>Closed size</span><span>17 × 9 × 4 cm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="section-head">
+      <div class="eyebrow">How It Changed Things</div>
+      <h2>From studio equipment to pocket object</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1888</div>
+        <div class="tl-line"></div>
+        <div>
+          <h3>The box camera arrives</h3>
+          <p>Roll film replaces glass plates for the first time, but cameras are still bulky wooden boxes meant to stay on a shelf.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1902–12</div>
+        <div class="tl-line"></div>
+        <div>
+          <h3>The bellows era</h3>
+          <p>Folding models like this one shrink the camera to jacket-pocket size, using accordion bellows to keep the lens at focusing distance only when open.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1920s</div>
+        <div class="tl-line"></div>
+        <div>
+          <h3>The traveller's companion</h3>
+          <p>Portability turns the camera into a personal object rather than institutional equipment — the direct ancestor of the phone camera in your pocket now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ar">
+    <div class="section-head">
+      <div class="eyebrow">Augmented View</div>
+      <h2>See it life-size, from every angle</h2>
+    </div>
+    <div class="ar-panel">
+      <div class="ar-panel-inner">
+        <model-viewer
+          src="https://modelviewer.dev/shared-assets/models/AntiqueCamera.glb"
+          ios-src="https://modelviewer.dev/shared-assets/models/AntiqueCamera.usdz"
+          alt="3D model of an antique folding camera"
+          camera-controls
+          auto-rotate
+          shadow-intensity="1"
+          exposure="0.9"
+          ar
+          ar-modes="scene-viewer webxr quick-look"
+          ar-scale="auto"
+          poster=""
+        ></model-viewer>
+        <div class="ar-copy">
+          <div class="iris-row">
+            <button class="iris-btn" id="ar-trigger" aria-label="View this object in augmented reality">
+              <svg viewBox="0 0 88 88">
+                <g>
+                  <polygon class="iris-blade" points="44,44 44,4 66,10"/>
+                  <polygon class="iris-blade" points="44,44 84,20 84,44"/>
+                  <polygon class="iris-blade" points="44,44 84,44 78,66"/>
+                  <polygon class="iris-blade" points="44,44 66,78 44,84"/>
+                  <polygon class="iris-blade" points="44,44 44,84 22,78"/>
+                  <polygon class="iris-blade" points="44,44 4,68 4,44"/>
+                  <polygon class="iris-blade" points="44,44 4,44 10,22"/>
+                  <polygon class="iris-blade" points="44,44 22,10 44,4"/>
+                </g>
+              </svg>
+            </button>
+            <div class="iris-label">Tap to open in AR</div>
+          </div>
+          <p>On a phone or tablet, the button drops this camera into the room in front of you at true scale — turn it over, walk around it, look inside the bellows.</p>
+          <p class="ar-fallback">Viewing on desktop shows the 3D preview only. AR placement requires a phone or tablet camera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qr">
+    <div class="section-head">
+      <div class="eyebrow">In The Exhibition</div>
+      <h2>How a visitor actually gets here</h2>
+    </div>
+    <div class="qr-panel">
+      <div id="qr-holder"></div>
+      <div>
+        <p style="margin:0; line-height:1.7; color:var(--paper-dim);">This is the printed label that sits beside the physical object on its plinth. No app to install — the code opens this exact page in the visitor's own camera or browser.</p>
+        <ol class="qr-steps">
+          <li>Visitor points their phone camera at the code beside the object</li>
+          <li>Phone opens this page directly — no app store, no login</li>
+          <li>They read the short history, then tap the iris button above</li>
+          <li>Camera permission is granted, and the object appears in AR at true scale</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="eyebrow" style="margin-bottom:0.8rem;">End of Exhibit</div>
+    <h3>An ordinary object, once you know how to look at it.</h3>
+    <p>Replace the object, the history, and the 3D model above with your own — the page structure, AR trigger, and QR flow stay exactly the same.</p>
+    <div class="footer-mono">Demo built for: Digital Art — Augmented Objects</div>
+  </footer>
+
+<script>
+  // Demo QR — in the real submission this encodes the live hosted URL for this object's page.
+  new QRCode(document.getElementById("qr-holder"), {
+    text: window.location.href.split('#')[0] || "https://your-exhibition-site.example/objects/folding-camera",
+    width: 160,
+    height: 160,
+    colorDark: "#15120d",
+    colorLight: "#eee6d6",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // Iris button also triggers the model-viewer AR affordance directly
+  const trigger = document.getElementById('ar-trigger');
+  const mv = document.querySelector('model-viewer');
+  customElements.whenDefined('model-viewer').then(() => {
+    trigger.addEventListener('click', () => {
+      if (mv && mv.canActivateAR === false) {
+        console.warn('AR is not available on this device/browser. AR needs a supported phone or tablet browser (Safari on iOS, Chrome on Android with ARCore) served over HTTPS.');
+      }
+      if (mv && mv.activateAR) mv.activateAR();
+    });
+  });
+</script>
+
+</body>
+</html>
